@@ -1,0 +1,26 @@
+Parameters:
+  InstanceType:
+    Type: String
+    Default: t2.micro
+    Description: Enter t2.micro, m1.small, m1.large, c1.medium, or c1.xlarge. Default is t2.micro.
+    AllowedValues: [t2.micro, m1.small, m1.large, c1.medium, c1.xlarge]
+
+  AvailabilityZone:
+    Type: String
+    Default: us-east-1a
+    Description: Choose av AvailabilityZone
+    AllowedValues: [us-east-1a, us-east-1b, us-east-1c]
+
+Resources:
+  MyProdEC2Inst:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-08a6efd148b1f7504
+      AvailabilityZone: us-east-1a
+      KeyName: tstlinux_kp
+      InstanceType: t2.micro
+
+Outputs:
+  EC2InstanceId:
+    Description: The id of ec2 instance created
+    Value: !Ref MyProdEC2Inst
